@@ -1,73 +1,43 @@
-# React + TypeScript + Vite
+# AI Trading Agent — ETHGlobal 2025
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An AI trading agent built for ETHGlobal 2025. Instead of filling in swap forms, you type what you want in plain language — for example "swap 5 ETH for USDC" — and the agent prepares the trade on Uniswap V3 on Polygon for your confirmation.
 
-Currently, two official plugins are available:
+## Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+https://eth-global-2025-beige.vercel.app/
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Natural-language swap commands through a chat interface, e.g. "swap 5 ETH for USDC"
+- Swaps executed on Uniswap V3 on Polygon (chain ID 137)
+- Supported tokens: ETH, WETH, USDC, USDT, MATIC, DAI and WBTC on Polygon
+- Wallet generation and wallet import
+- Every trade is shown for confirmation before execution — nothing runs automatically
+- 0.5% slippage setting
+- Polygonscan links for transactions so you can verify them on-chain
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Vite + React + TypeScript
+- Gemini AI for understanding natural-language commands
+- Supabase
+- Uniswap V3 on Polygon
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Environment variables are required. Copy `.env.example` to `.env` and fill in your own values:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cp .env.example .env
 ```
+
+## Notes
+
+> **Security warning — demo / development only.** Per this project's own documentation, wallet private keys are stored in browser localStorage unencrypted. Never use this with a wallet that holds real funds, and never import a wallet you care about. Use a throwaway wallet with test amounts only.
+
+This repository is a fork developed during ETHGlobal 2025.
