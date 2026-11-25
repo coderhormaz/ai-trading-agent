@@ -2,8 +2,6 @@
 
 AI Trading Agent is a web app where you type a token swap in plain English, such as "swap 5 ETH for USDC", and a chat agent turns it into a quote on Polygon that you confirm or cancel. It was built for the ETHGlobal 2025 hackathon with React, TypeScript, Google Gemini, ethers and Supabase.
 
-**Live demo:** https://eth-global-2025-beige.vercel.app
-
 > **Status:** hackathon prototype. Swaps are simulated from start to finish. No trade is sent to the blockchain, and the transaction hash shown after you confirm is a random placeholder.
 
 ## Features
@@ -95,7 +93,7 @@ supabase_schema.sql       database tables and row-level security policies
 - Transaction history uses the old Polygonscan V1 API, which has been replaced by Etherscan API V2.
 - There is no send form and no wallet import screen.
 - The landing page contact form does not send messages.
-- The deployed site has no single-page-app rewrite, so opening `/dashboard` directly returns a 404. Open the home page instead and a signed-in user is taken to the dashboard.
+- There is no single-page-app rewrite for Vercel, so on a Vercel deployment opening `/dashboard` directly returns a 404. Open the home page instead and a signed-in user is taken to the dashboard.
 - This is a hackathon prototype that has not been audited. Do not send real funds to wallets it creates.
 - No licence has been added yet.
 
